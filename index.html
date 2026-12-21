@@ -124,8 +124,9 @@ function render(text){
    const m=part.trim().match(/^([^：:]{1,15})[：:]\s*(.+)$/)
    const key=m?m[1]:''
    const value=(m?m[2]:part).trim().replace(/(\d+元)价格\1/g,'$1')
-   if(!value||seen.has(value)||key==='真实选择'&&rows.some(r=>r.name==='真实纠结'&&r.lines.length))continue
-   seen.add(value)
+   const id=JSON.stringify([key==='收入'&&value.includes('生活费')?'生活费':key,value])
+   if(!value||seen.has(id)||key==='真实选择'&&rows.some(r=>r.name==='真实纠结'&&r.lines.length))continue
+   seen.add(id)
    const fact=add(list,'div','fact','')
    if(key)add(fact,'b','',({'商品名称':'商品','使用频率':'频率','购买原因':'原因','替代品/方案对比':'对比','最担心的问题':'顾虑'})[key]||key)
    add(fact,'span','',value)

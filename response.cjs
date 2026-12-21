@@ -1,8 +1,9 @@
 module.exports=(records,fallback)=>{
  const items=records.map(r=>r.data||r)
- const error=items.find(x=>x.error_msg||x.error_message)
- if(error)return '调用未完成 '+(error.error_msg||error.error_message)
- const out=items.find(x=>x.outputs?.responseContent)?.outputs.responseContent
- if(typeof out==='string')return out
- return out?.verdict_document||out?.text||out?.content||fallback
+ if(items.some(x=>x.error_msg||x.error_message))return ''
+ const outputs=items.map(x=>x.outputs?.responseContent)
+   .map(out=>typeof out==='string'?out:out?.verdict_document||out?.text||out?.content)
+   .filter(s=>typeof s==='string'&&s.length)
+ const final=outputs.findLast(s=>s.includes('首席判官')&&s.includes('行动建议')&&/裁决[：:]/.test(s))
+ return final || (typeof fallback==='string'&&fallback.includes('首席判官')?fallback:outputs.join('')||fallback)
 }
