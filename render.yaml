@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: wallet-judge
+    runtime: node
+    plan: free
+    buildCommand: node --check server.cjs
+    startCommand: node server.cjs
+    healthCheckPath: /health
+    envVars:
+      - key: AGENTARTS_KEY
+        sync: false
+      - key: AGENTARTS_URL
+        sync: false
