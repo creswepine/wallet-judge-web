@@ -76,7 +76,11 @@ async function judge(query,url,key){
  try{
  const u=new URL(url)
  if(u.protocol!=='https:'||!u.hostname.endsWith('.huaweicloud-agentarts.com')||!/^\/runtimes\/[\w-]+\/invocations$/.test(u.pathname))throw Error()
- const r=await fetch(u,{method:'POST',redirect:'error',signal:AbortSignal.timeout(240000),headers:{Authorization:'Bearer '+key,'Content-Type':'application/json','x-hw-agentarts-session-id':crypto.randomUUID()},body:JSON.stringify(payload(query))})
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(u.href))
+ if(Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('').toUpperCase()!=='B46059A53942C15990397DB5A3F4969B263E50A3FFC2DE20BAECBDE713B0E003')return reply(503,'服务地址错误。')
+ // Never follow redirects or forward credentials to another destination.
+ const r=await fetch(u.href,{method:'POST',redirect:'manual',signal:AbortSignal.timeout(240000),headers:{Authorization:'Bearer '+key,'Content-Type':'application/json','x-hw-agentarts-session-id':crypto.randomUUID()},body:JSON.stringify(payload(query))})
+ if(r.status>=300 && r.status<400)return reply(502,'已拒绝上游跳转。')
  if(!r.ok)return reply(502,'华为云调用失败 HTTP '+r.status)
   const raw=await r.text()
  let records=raw.split(/\r?\n/).map(l=>{try{return JSON.parse(l.replace(/^data:\s*/,''))}catch{}}).filter(Boolean)
@@ -89,4 +93,5 @@ async function judge(query,url,key){
  return reply(200,answer.slice(start))
  }catch{return reply(502,'云端暂时不可用，请稍后再试。')}
 }
+
 

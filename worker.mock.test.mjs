@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict'
 import {registerHooks} from 'node:module'
 registerHooks({resolve(s,c,next){return s==='cloudflare:workers'?{shortCircuit:true,url:'data:text/javascript,export class DurableObject {constructor(ctx,env){this.ctx=ctx;this.env=env}}'}:next(s,c)}})
+import {createHash} from 'node:crypto'
+const testURL='https://fake.huaweicloud-agentarts.com/runtimes/demo/invocations'
+registerHooks({load(url,ctx,next){const mod=next(url,ctx);if(!url.endsWith('/worker.mjs'))return mod;return {...mod,source:mod.source.toString().replace(/[A-F0-9]{64}/,createHash('sha256').update(testURL).digest('hex').toUpperCase())}}})
 const {default:worker,JudgeLimit}=await import('./worker.mjs')
 const origin='https://test.workers.dev'
 const env={AGENTARTS_KEY:'mock-key',AGENTARTS_URL:'https://fake.huaweicloud-agentarts.com/runtimes/demo/invocations'}
@@ -28,6 +31,7 @@ await verify(400,'{"query":" "}')
 await verify(413,'a'.repeat(6100))
 assert.equal(calls.length,0)
 await verify(200)
+assert.equal(calls[0].redirect,'manual')
 assert.equal(calls[0].headers.get('Authorization'),'Bearer mock-key')
 assert.equal((await calls[0].json()).query,'测试购买')
 raw=['草稿',verdict].map(responseContent=>'data: '+JSON.stringify({outputs:{responseContent}})).join('\n')
@@ -43,4 +47,6 @@ await verify(200)
 await verify(429)
 assert.equal(calls.length,6)
 console.log('12 cases OK')
+
+
 
