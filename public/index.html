@@ -137,7 +137,7 @@ function render(text){
 }
 copyBtn.onclick=async()=>{try{await navigator.clipboard.writeText(draft());result.textContent='已复制，可粘贴到试运行聊天框。'}catch{result.textContent=draft()}}
 const online=/^https?:$/.test(location.protocol)
-note.textContent=online?'申请将通过 Render 转发至华为云 AgentArts。请勿填写姓名、账号等隐私信息，金额可用范围。':'本地预览 · 可复制申请。联机提交请通过启动文件打开。'
+note.textContent=online?'申请将通过 Cloudflare Workers 转发至华为云 AgentArts。请勿填写姓名、账号等隐私信息，金额可用范围。':'本地预览 · 可复制申请。联机提交请通过启动文件打开。'
 
 app.onsubmit=async e=>{e.preventDefault();let q=draft();if(!online){result.textContent=q;return}
 let btn=app.querySelector('button');btn.disabled=true;result.innerHTML='<div class=pending>已提交，正在等待判决书…</div>'

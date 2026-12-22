@@ -46,7 +46,28 @@ await verify(200)
 await verify(200)
 await verify(429)
 assert.equal(calls.length,6)
-console.log('12 cases OK')
+data.clear()
+const mockFetch=globalThis.fetch
+globalThis.fetch=async (...args)=>{
+ const response=await mockFetch(...args)
+ status=200
+ raw=JSON.stringify({outputs:{verdict_document:verdict}})
+ return response
+}
+status=530
+raw='error code: 1016'
+await verify(200)
+assert.equal(calls.length,8)
+assert.equal(calls[6].headers.get('x-hw-agentarts-session-id'),calls[7].headers.get('x-hw-agentarts-session-id'))
+globalThis.fetch=mockFetch
+status=530
+raw='unknown'
+await verify(503)
+assert.equal(calls.length,9)
+raw='Origin DNS error'
+await verify(503)
+assert.equal(calls.length,11)
+console.log('15 cases OK')
 
 
 

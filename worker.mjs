@@ -79,7 +79,17 @@ async function judge(query,url,key){
  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(u.href))
  if(Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('').toUpperCase()!=='B46059A53942C15990397DB5A3F4969B263E50A3FFC2DE20BAECBDE713B0E003')return reply(503,'服务地址错误。')
  // Never follow redirects or forward credentials to another destination.
- const r=await fetch(u.href,{method:'POST',redirect:'manual',signal:AbortSignal.timeout(240000),headers:{Authorization:'Bearer '+key,'Content-Type':'application/json','x-hw-agentarts-session-id':crypto.randomUUID()},body:JSON.stringify(payload(query))})
+ const options={method:'POST',redirect:'manual',signal:AbortSignal.timeout(240000),headers:{Authorization:'Bearer '+key,'Content-Type':'application/json','x-hw-agentarts-session-id':crypto.randomUUID()},body:JSON.stringify(payload(query))}
+ let r=await fetch(u.href,options)
+ // Only replay when the gateway reports that it could not resolve the origin.
+ if(r.status===530){
+   const detail=await r.text()
+   if(/error(?: code)?[:\s]+(?:1016|1001)\b|origin dns error|dns resolution error/i.test(detail)){
+     await new Promise(resolve=>setTimeout(resolve,1500))
+     r=await fetch(u.href,options)
+   }
+   if(r.status===530)return reply(503,'暂时无法连接判决服务（530）。填写内容仍在本页，请稍后重新提交。')
+ }
  if(r.status>=300 && r.status<400)return reply(502,'已拒绝上游跳转。')
  if(!r.ok)return reply(502,'华为云调用失败 HTTP '+r.status)
   const raw=await r.text()
