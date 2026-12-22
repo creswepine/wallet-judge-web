@@ -1,0 +1,147 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>消费审判庭 · 消费申请</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1e9;color:#163b34;font:15px/1.7 system-ui}main{max-width:920px;margin:auto;padding:30px 5%}header{background:#103c34;color:ivory;padding:30px 6%;border-radius:18px;position:relative}header:after{content:'⚖︎';position:absolute;right:6%;top:7%;font:96px Georgia;color:#dab77e}small{letter-spacing:3px;color:#ebce9a}h1{font: bold 34px serif;margin:14px 0}section{background:#fffefa;border:1px solid #deddd2;border-radius:14px;padding:20px 5%;margin:16px 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}h2{grid-column:1/-1;font-size:18px;margin:0;border-bottom:1px solid #ebe6da;padding-bottom:10px}b{color:#a36a30;margin-right:12px}input,textarea,select,button{font:inherit;border:1px solid #cdd7cf;border-radius:8px;padding:10px;background:white;color:inherit}input,textarea,select{width:100%;display:block;margin-top:6px;outline-color:teal}textarea{resize:vertical}button{cursor:pointer;padding:10px 18px}button[type=submit]{background:#125446;color:white}button:disabled{opacity:.55}article{white-space:pre-wrap;overflow-wrap:anywhere;margin:18px 0}footer{font-size:13px;margin:12px 0;color:#526d65}@media(max-width:600px){section{grid-template-columns:1fr}header:after{font-size:52px}}
+input.extra{border:0;border-bottom:1px solid #79968d;border-radius:0;background:transparent;padding-inline:2px}label{min-width:0}.extra::placeholder{font-size:12px}@media(max-width:800px){section:nth-child(2){grid-template-columns:1fr}}section:nth-child(2) label:first-of-type,section:nth-child(4) label:last-child{grid-column:1/-1}
+#result:not(:empty){background:#fffefa;border-radius:16px;overflow:hidden;white-space:normal;box-shadow:0 6px 30px #183c3410;scroll-margin-top:20px}
+#result .decision{padding:26px 6%;background:#103c34;color:#fffefa}
+#result .decision strong{display:inline-block;padding:4px 14px;background:var(--tone,#efd29f);color:#123c33;border-radius:30px;font-size:15px}
+#result .decision p{font: bold 23px/1.55 serif;margin:14px 0 0}
+#result .entry{display:grid;grid-template-columns:9em 1fr;gap:12px;padding:18px 6%;border-bottom:1px solid #ede7da;white-space:pre-wrap}
+#result .entry strong{font-size:16px}
+#result .talk{background:#f2f6f1;margin:12px 5%;padding:14px 3%;border-radius:14px 14px 14px 2px;border:0}
+#result .talk+.talk{background:#fbefda;margin-left:10%;border-radius:14px 14px 2px}
+#result .legacy{padding:7px 6%;margin:0}
+#result .pending{padding:26px;text-align:center}
+.pending:before{content:'⚖️';display:inline-block;margin-right:12px;animation:balance 1.6s ease-in-out infinite alternate}
+@keyframes balance{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){.pending:before{animation:none}}
+@media(max-width:600px){#result .entry{grid-template-columns:1fr;gap:4px}}
+
+#result .summary{margin:28px 6% 36px;background:#fffcf4;color:#163b34;border-radius:0 0 14px 14px;box-shadow:0 10px 24px #49361717}
+#result .summary h3{margin:0 -5%;background:#103c34;color:#f2d29b;text-align:center;padding:9px 0;border-radius:7px;font:600 22px/1.4 serif;letter-spacing:.12em}
+#result .summary .entry{border-bottom:0}
+#result .chief{align-items:center;padding-block:26px;font-size:17px;font-weight:600}
+#result .chief strong{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:5px;background:#103c34;color:#f2d29b;padding:13px 14px;border-radius:10px;outline:1px solid #dab77e;outline-offset:-5px;font:bold 19px/1.5 "Songti SC","SimSun",serif;letter-spacing:.06em;white-space:nowrap}
+#result .chief strong:before{content:'⚖︎';font:32px/1.1 Georgia,"Segoe UI Symbol",serif}
+#result .chief>span{color:#163b34;line-height:1.8;text-wrap:pretty}
+@media(max-width:600px){#result .chief strong{justify-self:start;flex-direction:row;font-size:17px;padding:9px 15px;gap:8px}#result .chief strong:before{font-size:23px}#result .summary .chief{gap:13px;padding-block:20px}}
+@media(min-width:601px){#result .summary .entry{grid-template-columns:27% minmax(0,1fr)}}
+
+#result .actions{align-items:center;background:#fffcf4;border-top:3px solid #dab77e}
+#result .actions strong{display:flex;align-items:center;justify-content:center;gap:10px;font-size:24px}
+#result .actions strong span{font:bold 30px/1.2 serif;writing-mode:vertical-rl;letter-spacing:.08em}
+#result .actions ol{margin:0;padding:0;list-style:none;font-size:17px}
+#result .actions li{padding:15px 0}
+#result .actions li+li{border-top:1px solid #deddd2}
+#result .actions li:first-child{font-weight:700}
+@media(max-width:600px){#result .actions strong{justify-content:flex-start}#result .actions strong span{writing-mode:horizontal-tb;font-size:20px}#result .actions ol{font-size:16px}}
+#result .fact{display:flex;gap:12px;padding:5px 0}#result .fact b{min-width:4em;flex-shrink:0;margin:0;color:#86602c}#result .fact:first-child{padding-top:0}#result .fact:last-child{padding-bottom:0}
+</style><main><header><small>WALLET JUDGE　/　申请书</small><h1>消费审判庭</h1>写下购买计划，交给四位判官评审。</header>
+<form id="app"><footer>带 * 的项目必填。预算可填范围，无需提供账户信息。</footer><div id="fields"></div>
+<button type=submit>提交消费申请 →</button> <button type=button id="copyBtn">复制申请</button>
+<footer id="note"></footer></form><article role=status id="result"></article></main>
+<script>
+const groups=['基本信息|商品名称|预计价格（元）','购买需求|购买原因|预计使用频率|使用情况补充','个人情况|收入|存款及预算','消费顾虑|平替/贵替|平替和本产品的区别|最担心的问题','其他补充|补充说明']
+fields.innerHTML=groups.map((g,i)=>{let [title,...keys]=g.split('|');return '<section><h2><b>0'+(i+1)+'</b>'+title+'</h2>'+keys.map((k,j)=>'<label>'+k+(i===0?' *':'')+(i===0?'<input required '+(j?'type=number min=0 step=0.01 placeholder="如 399"':'maxlength=120 placeholder="如 降噪耳机"')+'>':k==='预计使用频率'?'<select><option value="">请选择</option><option>一次性</option><option>每天</option><option>每周一次</option><option>每月一次</option><option>其他</option></select>':k==='使用情况补充'?'<input class="extra" maxlength="200" placeholder="若选择了“其他”选项必填，其余选项可以选填">':'<textarea maxlength=600 rows=2></textarea>')+'</label>').join('')+'</section>'}).join('')
+const frequency=fields.querySelector('select'), extra=fields.querySelector('.extra')
+function syncFrequency(){
+  extra.required=frequency.value==='其他'
+  extra.parentElement.firstChild.data=extra.required?'使用情况补充 *':'使用情况补充'
+  extra.setCustomValidity(extra.required&&!extra.value.trim()?'请补充使用频率，如每周两次。':'')
+}
+frequency.onchange=extra.oninput=syncFrequency
+window.addEventListener('pageshow',syncFrequency)
+syncFrequency()
+function draft(){
+ return [...fields.children].map((section,i)=>{
+ const lines=[...section.querySelectorAll('label')].filter(l=>l.lastChild.value.trim()).map(l=>l.firstChild.data.replace(' *','')+'：'+l.lastChild.value.trim())
+ return lines.length?['【'+groups[i].split('|')[0]+'】',...lines].join('\n'):''
+ }).filter(Boolean).join('\n\n')
+}
+function render(text){
+ const icons={'主要争议':'💬','四位判官意见':'⚖️','守财官':'💰','理性官':'🧠','参数官':'🔍','快乐官':'❤️','首席判官':'⚖️','真实纠结':'🎯','消费信息':'📋','庭审交锋':'🔥','行动建议':'💡'}
+ const tones={'准予购买':'#abe5c6','有条件通过':'#ffe39c','建议冷静':'#ffc492','驳回申请':'#ffbdb5','推荐替代方案':'#bddcff','暂缓裁决':'#dedede'}
+ result.replaceChildren()
+ function add(parent,tag,cls,value){
+  const el=document.createElement(tag);el.className=cls;el.textContent=value;parent.append(el);return el
+ }
+
+
+ const verdict=/^\s*(?:⚖️?\s*)?裁决[：:]/gm
+ const start=[...text.matchAll(verdict)].at(-1)?.index
+ if(start>0 && /^真实纠结[：:]/m.test(text.slice(start)) && /^行动建议[：:]/m.test(text.slice(start))) text=text.slice(start)
+ const rows=[]
+ let active
+ for(const raw of text.split(/\r?\n/)){
+  const line=raw.trim().replace(/^#{1,6}\s*|^[-*]\s+/,'').replace(/\*\*|__|\x60/g,'').trim()
+  if(!line)continue
+  const m=line.match(/^[^一-龥]*(?:[一二三四五六七八九]+[、）.]\s*)?(四位判官意见|主要争议|交叉辩论摘要|具体建议|裁决|最终裁决|真实纠结|消费信息|守财官|理性官|参数官|快乐官|庭审交锋|首席判官|行动建议)\s*(?:[：:]\s*(.*))?$/)
+  if(m){
+   const name=({'具体建议':'行动建议','交叉辩论摘要':'庭审交锋'})[m[1]]||m[1]
+   active={name,lines:m[2]?[m[2]]:[]}
+   rows.push(active)
+  }else if(active)active.lines.push(line)
+  else rows.push({name:'',lines:[line]})
+ }
+ rows.sort((a,b)=>Number(b.name.endsWith('裁决'))-Number(a.name.endsWith('裁决')))
+ let actions,summary
+ function summaryCard(){
+  if(!summary){
+   summary=add(result,'div','summary','')
+   add(summary,'h3','','总结')
+  }
+  return summary
+ }
+ for(const {name,lines} of rows){
+ if(!lines.length)continue
+ const body=lines.join('\n').replace(/^裁决类型[：:]\s*/,'')
+ if(!icons[name]&&!name.endsWith('裁决')){add(result,'p','legacy',[name,body].filter(Boolean).join(' '));continue}
+ if(name.endsWith('裁决')){
+ const box=add(result,'div','decision','')
+ const tone=Object.keys(tones).find(x=>body.startsWith(x))
+ if(tone)box.style.setProperty('--tone',tones[tone])
+ add(box,'strong','','⚖️ '+(tone||'最终裁决'))
+ const [headline,...detail]=body.split('\n');add(box,'p','',headline.slice(tone?.length||0).replace(/^[，。 ：、·｜—-]+/,''))
+ if(detail.length)add(box,'div','',detail.join('\n')).style.whiteSpace='pre-wrap'
+ }else{
+ if(name==='行动建议'){
+  if(!actions){
+   const block=add(summaryCard(),'div','entry actions','')
+   const title=add(block,'strong','','💡')
+   add(title,'span','','行动建议')
+   actions=add(block,'ol','','')
+  }
+  for(const item of lines)add(actions,'li','',item)
+  continue
+ }
+ const row=add(name==='首席判官'?summaryCard():result,'div',name==='庭审交锋'?'entry talk':name==='首席判官'?'entry chief':'entry','')
+ add(row,'strong','',name==='首席判官'?name:icons[name]+' '+name)
+ if(name==='消费信息'){
+  const list=add(row,'div','facts','')
+  const seen=new Set()
+  const parts=body.split(/\n|[、；，]\s*(?=[\u4e00-\u9fff/（）]{2,12}[：:])|\s*·\s*/)
+  for(const part of parts){
+   const m=part.trim().match(/^([^：:]{1,15})[：:]\s*(.+)$/)
+   const key=m?m[1]:''
+   const value=(m?m[2]:part).trim().replace(/(\d+元)价格\1/g,'$1')
+   const id=JSON.stringify([key==='收入'&&value.includes('生活费')?'生活费':key,value])
+   if(!value||seen.has(id)||key==='真实选择'&&rows.some(r=>r.name==='真实纠结'&&r.lines.length))continue
+   seen.add(id)
+   const fact=add(list,'div','fact','')
+   if(key)add(fact,'b','',({'商品名称':'商品','使用频率':'频率','购买原因':'原因','替代品/方案对比':'对比','最担心的问题':'顾虑'})[key]||key)
+   add(fact,'span','',value)
+  }
+ }else add(row,'span','',body)
+ }
+ }
+}
+copyBtn.onclick=async()=>{try{await navigator.clipboard.writeText(draft());result.textContent='已复制，可粘贴到试运行聊天框。'}catch{result.textContent=draft()}}
+const online=/^https?:$/.test(location.protocol)
+note.textContent=online?'申请将通过 Render 转发至华为云 AgentArts。请勿填写姓名、账号等隐私信息，金额可用范围。':'本地预览 · 可复制申请。联机提交请通过启动文件打开。'
+
+app.onsubmit=async e=>{e.preventDefault();let q=draft();if(!online){result.textContent=q;return}
+let btn=app.querySelector('button');btn.disabled=true;result.innerHTML='<div class=pending>已提交，正在等待判决书…</div>'
+try{let r=await fetch('/judge',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q})});const text=await r.text();if(r.ok)render(text);else result.textContent=text}catch{result.textContent='连接失败，申请仍保留在页面中。'}finally{btn.disabled=false;result.scrollIntoView()}}
+</script></html>
+
+

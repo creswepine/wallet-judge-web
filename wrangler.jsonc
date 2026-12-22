@@ -1,0 +1,9 @@
+{
+ "name":"wallet-judge-web",
+ "main":"worker.mjs",
+ "compatibility_date":"2025-09-01",
+ "workers_dev":true,
+ "assets":{"directory":"./public","binding":"ASSETS","run_worker_first":true},
+ "durable_objects":{"bindings":[{"name":"LIMITER","class_name":"JudgeLimit"}]},
+ "migrations":[{"tag":"v1","new_sqlite_classes":["JudgeLimit"]}]
+}
